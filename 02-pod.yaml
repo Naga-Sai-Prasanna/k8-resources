@@ -1,0 +1,21 @@
+# apiVersion: v1
+# kind: Pod
+# metadata:
+#   name: nginx
+# spec:
+#  containers:
+#  - name: nginx
+#    image: nginx
+   
+
+#specific resource
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx
+  namespace: roboshop
+spec:
+ containers:
+ - name: nginx
+   image: nginx
