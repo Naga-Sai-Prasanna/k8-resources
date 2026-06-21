@@ -1,0 +1,8 @@
+# sc is amin task
+apiVersion: storage.k8.io/v1
+kind: storageClass
+metadata:
+ name: roboshop-ebs
+provisioner: ebs.csi.aws.com
+volumeBindingMode: waitForFirstConsumer
+reclaimPolicy: Retain

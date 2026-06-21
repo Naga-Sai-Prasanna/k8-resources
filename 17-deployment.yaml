@@ -1,3 +1,41 @@
+# apiVersion: apps/v1
+# kind: Deployment
+# metadata:
+#   name: nginx
+#   # these labels are replicaset labels
+#   labels:
+#     project: roboshop
+#     purpose: rs-demo
+#     tier: frontend
+#     component: frontend
+
+# spec:
+#   replicas: 3
+#   selector: 
+#     # using these labels replica set selects the pod    
+#     matchLabels:
+#       project: roboshop
+#       purpose: rs-demo
+#       tier: frontend
+#       component: frontend
+
+#     # this is pod definition, pod is subset of replica
+#   template:
+#     metadata: 
+#       labels:
+#         project: roboshop
+#         purpose: rs-demo
+#         tier: frontend
+#         component: frontend 
+#     spec:
+#      containers:
+#      - name: nginx
+        # add stable-alpine3.23-perl afrer nginx for deployment example.
+#        image: nginx:stable-alpine3.23-perl
+
+
+#change cause
+
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -8,9 +46,11 @@ metadata:
     purpose: rs-demo
     tier: frontend
     component: frontend
+  annotations:
+    kubernetes.io/change-cause: "moving to 1.29"  
 
 spec:
-  replicas: 3
+  replicas: 4
   selector: 
     # using these labels replica set selects the pod    
     matchLabels:
@@ -30,5 +70,40 @@ spec:
     spec:
      containers:
      - name: nginx
-       image: nginx:stable-alpine3.23-perl
-       
+       image: nginx:1.29
+
+
+---
+# for headless  we have attached this service to deployment and we have not given cluster ip to this service so that we can access the pod directly using dns name of the pod.
+apiVersion: v1
+kind: Service
+metadata: 
+  name: nginx
+spec:  
+  selector:
+  # labels are used as selectors.so service add the pod which is having these labels.
+    project: roboshop
+   # component: frontend
+    environment: dev
+  ports:
+  - protocol: TCP
+    port: 80 # service port
+    targetPort: 80 # container port  
+
+---
+#headless service
+apiVersion: v1
+kind: Service
+metadata: 
+  name: nginx-headless
+spec:  
+  clusterIP: None # this is for headless service
+  selector:
+  # labels are used as selectors.so service add the pod which is having these labels.
+    project: roboshop
+   # component: frontend
+    environment: dev
+  ports:
+  - protocol: TCP
+    port: 80 # service port
+    targetPort: 80 # container port 
