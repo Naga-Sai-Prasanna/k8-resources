@@ -41,6 +41,8 @@ The project is designed to provide a complete learning path from creating an EKS
 
 ## Repository Structure
 
+
+
 ```text
 k8-resources/
 ├── 01-namespace.yaml
@@ -59,8 +61,17 @@ k8-resources/
 ├── 14-service-nodeport.yaml
 ├── 15-service-loadbalancer.yaml
 ├── 16-replicaset.yaml
-└── 17-deployment.yaml
-```
+├── 17-deployment.yaml
+│
+└── volumes/
+    ├── 01-empty-dir.yaml
+    ├── 02-host-path.yaml
+    ├── 03-ebs-static.yaml
+    ├── 04-ebs-storageclass.yaml
+    ├── 05-ebs-dynamic.yaml
+    ├── 06-efs-static.yaml
+    ├── 07-efs-storageclass.yaml
+    └── 08-efs-dynamic.yaml
 
 ---
 
@@ -84,6 +95,23 @@ k8-resources/
 - Rollbacks
 - Service Discovery
 - Pod-to-Pod Communication
+
+
+
+```markdown
+- Kubernetes Volume Management
+- Ephemeral Volumes
+- emptyDir Volume
+- HostPath Volume
+- Sidecar Container Pattern
+- Persistent Volumes (PV)
+- Persistent Volume Claims (PVC)
+- Storage Classes
+- AWS EBS Static Provisioning
+- AWS EBS Dynamic Provisioning
+- AWS EFS Static Provisioning
+- AWS EFS Dynamic Provisioning
+- Kubernetes Storage Integration with AWS
 
 ---
 
@@ -192,13 +220,13 @@ This repository demonstrates:
 
 ## Best Practices
 
-- Keep application containers stateless.
-- Use ConfigMaps for application configuration.
-- Store sensitive data using Secrets.
-- Use Deployments instead of standalone Pods.
-- Use Services for Pod communication.
-- Store logs in centralized logging platforms such as ELK.
-- Avoid running stateful databases inside ephemeral containers without persistent storage.
+- Use persistent storage for stateful applications.
+- Use emptyDir for temporary Pod-level shared storage.
+- Avoid exposing hostPath volumes unless required.
+- Use PersistentVolumeClaims instead of directly managing storage inside Pods.
+- Prefer dynamic provisioning using StorageClasses for cloud environments.
+- Use EBS for low-latency block storage workloads.
+- Use EFS for shared filesystem requirements across multiple Pods.
 
 ---
 
