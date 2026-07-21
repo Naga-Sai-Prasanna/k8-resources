@@ -6,14 +6,18 @@ spec:
   containers:
   - image: nginx
     name: nginx
+
     volumeMounts:
     - mountPath: /var/log/nginx
       name: nginx-logs
+
   - image: almalinux:9
     name: almalinux
     command: ["sleep", "20000"]
+
     volumeMounts: 
     - mountPath: /mnt/nginx-logs
+      name: nginx-logs
       readOnly: true
 
   # this is at the pod level
@@ -21,3 +25,4 @@ spec:
   - name: nginx-logs
     emptyDir: 
       sizeLimit: 500Mi          
+

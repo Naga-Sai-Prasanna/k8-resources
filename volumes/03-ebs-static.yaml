@@ -6,13 +6,14 @@ spec:
   accessModes:
     - ReadWriteOnce
   capacity:
-    storage: 5Gi #should be less than or equal to your disk data
+    storage: 2Gi #should be less than or equal to your disk size
   
   csi:
    driver: ebs.csi.aws.com
    fsType: ext4
-   volumeHandle:  #vol id take from cretaed volume
-   
+   volumeHandle: vol-08156017e4b298a4f #vol id take from cretaed volume
+
+
 ---
 
 apiVersion: v1
@@ -21,14 +22,15 @@ metadata:
   name: ebs-static
 spec:
   storageClassName: "" # empty string must be explicity set otherwise default storageclass will be set
-  volumeName: ebs # this is PV name
+  volumeName: ebs-static # this is PV name
   accessModes:
     - ReadWriteOnce
   resources:
     requests:
-      storage: 5Gi
+      storage: 2Gi
 
 ---
+
 apiVersion: v1
 kind: Pod
 metadata:
@@ -41,10 +43,8 @@ spec:
     - name: html-data
       mountPath: /usr/share/nginx/html
   nodeSelector:
-    topology.kubernetes.io/zone: us-east-1d
+    topology.kubernetes.io/zone: us-east-1f
   volumes:
   - name: html-data
     persistentVolumeClaim:
       claimName: ebs-static
-
-    

@@ -1,9 +1,10 @@
+
 apiVersion: v1
 kind: Service
 metadata: 
   name: nginx-np
-spec: 
-  type: NodePort 
+spec:  
+  type: NodePort
   selector:
   # labels are used as selectors.so service add the pod which is having these labels.
     project: roboshop
@@ -13,4 +14,5 @@ spec:
   - protocol: TCP
     port: 80 # service port
     targetPort: 80 # container port  
-    nodeport: 32141
+    nodePort: 30771
+

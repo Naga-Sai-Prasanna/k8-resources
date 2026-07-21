@@ -8,14 +8,15 @@ spec:
   volumeMode: Filesystem
   accessModes:
     - ReadWriteOnce
-  storageClassName: "" # sc should be empty for static provisioning otherwise default storageclass will be set
+  storageClassName: ""
   persistentVolumeReclaimPolicy: Retain
   csi:
     driver: efs.csi.aws.com
-    volumeHandle: efs:fs-e8a95a42 # add your efs file system id here
+    volumeHandle: efs:fs-08c58d6f6f00b942b # replac with our efs id
+
 
 ---
-# This is PVC for static provisioning, in static provisioning PV and PVC are binded together by name, so PV name and PVC volumeName should be same
+
 
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -30,7 +31,6 @@ spec:
       storage: 5Gi
 
 ---
-# This is pod definition, in static provisioning PV and PVC are binded together by name, so PVC claimName should be same as PVC name
 
 apiVersion: v1
 kind: Pod
